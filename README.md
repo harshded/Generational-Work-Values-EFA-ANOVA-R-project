@@ -10,6 +10,14 @@ An end-to-end **People Analytics & Statistical Modeling** study in R examining w
 
 ---
 
+## Executive Impact & Contribution Highlights
+
+- **Executed** Exploratory Factor Analysis (EFA), One-Way ANOVA, and Tukey HSD post-hoc tests in **R** across `N = 1,066` respondents to quantify statistically significant workplace-value differences across generational cohorts.
+- **Visualized** factor loadings, cohort distributions, and pairwise mean differences via 6 publication-grade `ggplot2` charts, turning raw psychometric survey data into actionable HR talent-retention insights.
+- **Built** an interactive **Streamlit Cohort Explorer & Synthetic Survey Simulator** (`streamlit_app.py`) so non-technical HR leaders can test generational engagement drivers without exposing licensed source survey tables.
+
+---
+
 ## Live Interactive Showcase (Streamlit Community Cloud & R Options)
 
  [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://harshded-generational-work-values.streamlit.app)
