@@ -5,7 +5,23 @@
 ![Domain](https://img.shields.io/badge/Domain-People%20%26%20HR%20Analytics-6A1B9A)
 ![Status](https://img.shields.io/badge/Data%20Governance-Copyright%20Safe-0288D1)
 
+
 An end-to-end **People Analytics & Statistical Modeling** study in R examining whether generational cohorts (Veterans, Early/Mid/Late Baby Boomers, Gen X, and Gen Y) hold statistically distinct work values across **1,066 survey respondents** and **22 Likert-scale items**, and benchmarking generational effects against **7 demographic & workplace controls**.
+
+---
+
+## Live Interactive Showcase (Streamlit Community Cloud & R Options)
+
+ [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://harshded-generational-work-values.streamlit.app)
+
+- **Live Demo (Streamlit Community Cloud):** [`https://harshded-generational-work-values.streamlit.app`](https://harshded-generational-work-values.streamlit.app)
+- **Run Interactive Dashboard Locally:**
+  ```bash
+  pip install -r requirements.txt
+  streamlit run streamlit_app.py
+  ```
+- **Copyright & Data Governance:** The original academic case workbook (`GenDiff.xlsx`, Ivey Publishing 7B12E005) is strictly excluded and never accessed by `streamlit_app.py`. Tabs 1–3 present the verified `N = 1,066` R statistical results and curated `ggplot2` boxplots from `assets/`, while Tab 4 runs an in-memory synthetic survey simulator (`numpy` + `scipy.stats`) without writing any CSV files.
+- **R-Native Hosting Alternatives:** For R-native Shiny apps or Quarto dashboards built directly on `scripts/generational_work_values_analysis.R`, **Posit Connect Cloud** or **Quarto Pub** serve as alternative hosting platforms.
 
 ---
 
@@ -98,20 +114,6 @@ Full tables (EFA loadings, all 15 Tukey pairs per factor, and all 21 demographic
 
 ---
 
-## Live Interactive Showcase (Streamlit Community Cloud & R Options)
-
- [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://harshded-generational-work-values.streamlit.app)
-
-- **Live Demo (Streamlit Community Cloud):** [`https://harshded-generational-work-values.streamlit.app`](https://harshded-generational-work-values.streamlit.app)
-- **Run Interactive Dashboard Locally:**
-  ```bash
-  pip install -r requirements.txt
-  streamlit run streamlit_app.py
-  ```
-- **Copyright & Data Governance:** The original academic case workbook (`GenDiff.xlsx`, Ivey Publishing 7B12E005) is strictly excluded and never accessed by `streamlit_app.py`. Tabs 1–3 present the verified `N = 1,066` R statistical results and curated `ggplot2` boxplots from `assets/`, while Tab 4 runs an in-memory synthetic survey simulator (`numpy` + `scipy.stats`) without writing any CSV files.
-- **R-Native Hosting Alternatives:** For R-native Shiny apps or Quarto dashboards built directly on `scripts/generational_work_values_analysis.R`, **Posit Connect Cloud** or **Quarto Pub** serve as alternative hosting platforms.
-
----
 
 ## 7. Repository Structure & How to Run
 
