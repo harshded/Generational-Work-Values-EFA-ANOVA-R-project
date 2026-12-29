@@ -98,6 +98,19 @@ Full tables (EFA loadings, all 15 Tukey pairs per factor, and all 21 demographic
 
 ---
 
+## Live Interactive Showcase (Streamlit Community Cloud & R Options)
+
+- **Live Demo (Streamlit Community Cloud):** [`https://harshded-generational-work-values.streamlit.app`](https://harshded-generational-work-values.streamlit.app)
+- **Run Interactive Dashboard Locally:**
+  ```bash
+  pip install -r requirements.txt
+  streamlit run streamlit_app.py
+  ```
+- **Copyright & Data Governance:** The original academic case workbook (`GenDiff.xlsx`, Ivey Publishing 7B12E005) is strictly excluded and never accessed by `streamlit_app.py`. Tabs 1–3 present the verified `N = 1,066` R statistical results and curated `ggplot2` boxplots from `assets/`, while Tab 4 runs an in-memory synthetic survey simulator (`numpy` + `scipy.stats`) without writing any CSV files.
+- **R-Native Hosting Alternatives:** For R-native Shiny apps or Quarto dashboards built directly on `scripts/generational_work_values_analysis.R`, **Posit Connect Cloud** or **Quarto Pub** serve as alternative hosting platforms.
+
+---
+
 ## 7. Repository Structure & How to Run
 
 ```text
@@ -109,6 +122,8 @@ Full tables (EFA loadings, all 15 Tukey pairs per factor, and all 21 demographic
 ├── scripts/
 │   ├── generational_work_values_analysis.R  # Main EFA + ANOVA + Tukey + Demographics pipeline
 │   └── generate_synthetic_survey.R          # Schema-compatible synthetic demo data generator
+├── streamlit_app.py                         # Interactive Verified Study Explorer & In-Memory Synthetic Lab
+├── requirements.txt                         # Python dependencies for Streamlit Community Cloud
 ├── .gitignore
 └── README.md
 ```
