@@ -100,6 +100,8 @@ Full tables (EFA loadings, all 15 Tukey pairs per factor, and all 21 demographic
 
 ## Live Interactive Showcase (Streamlit Community Cloud & R Options)
 
+ [![Streamlit App](https://img.shields.io/badge/Streamlit_App-Live_Dashboard_-FF4B4B?logo=streamlit&logoColor=white)](https://harshded-generational-work-values.streamlit.app)
+
 - **Live Demo (Streamlit Community Cloud):** [`https://harshded-generational-work-values.streamlit.app`](https://harshded-generational-work-values.streamlit.app)
 - **Run Interactive Dashboard Locally:**
   ```bash
