@@ -1,0 +1,25 @@
+# Licensed / copyrighted case study data & raw datasets (NEVER commit)
+data/
+*.xlsx
+*.xls
+*.csv
+
+# R session dumps, history, and IDE state
+.RData
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# Generated local plot outputs (curated PNGs live in assets/)
+outputs/
+
+# Case handouts, installers, and unredacted academic reports
+*.pdf
+*.docx
+*.pptx
+*.exe
+*.msi
+
+# OS junk
+.DS_Store
+Thumbs.db
