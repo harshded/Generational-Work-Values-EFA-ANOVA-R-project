@@ -678,10 +678,47 @@ st.markdown(
 
 # Top-level verified KPI strip
 kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-kpi1.metric("Verified Survey Sample", "N = 1,066", "31 variables | 0 missing")
-kpi2.metric("EFA Variance Explained", "44.8%", "5 Varimax factors (22 items)")
-kpi3.metric("Strongest Cohort Gap", "Meaningful Work", "F = 11.77, η² = 0.0526")
-kpi4.metric("Strongest Demographic Driver", "Education (GR)", "F = 25.85, p = 3.86e-16")
+kpi1.metric(
+    "Verified Survey Sample",
+    "N = 1,066",
+    "31 variables | 0 missing",
+    help="Total complete employee survey responses analyzed in the verified R study across 6 generational cohorts.",
+)
+kpi2.metric(
+    "EFA Variance Explained",
+    "44.8%",
+    "5 Varimax factors (22 items)",
+    help="Share of total survey information captured after grouping 22 Likert questions into 5 clean workplace themes.",
+)
+kpi3.metric(
+    "Strongest Cohort Gap",
+    "Meaningful Work",
+    "F = 11.77, η² = 0.0526",
+    help="Work-value theme with the largest generational difference: older cohorts prioritize purpose-driven work higher than Gen Y.",
+)
+kpi4.metric(
+    "Strongest Demographic Driver",
+    "Education (GR)",
+    "F = 25.85, p = 3.86e-16",
+    help="Education explains Growth & Recognition expectations far more strongly than generation (F = 2.23).",
+)
+
+with st.expander("Quick Guide: How to Use This App & Key Concepts Explained", expanded=False):
+    st.markdown(
+        """
+        **How to navigate this dashboard:**
+        - **Tab 1 (EFA & ANOVA):** See how 22 survey questions group into 5 workplace themes and which themes actually vary by generation.
+        - **Tab 2 (Tukey HSD & Boomers):** Inspect exactly which generation pairs differ and whether Baby Boomers can be managed as one HR segment.
+        - **Tab 3 (Demographics & Visuals):** Compare generation against 7 workplace controls (Education, Pay, Role, Gender) and view verified `ggplot2` boxplots.
+        - **Tab 4 (Synthetic Lab):** Adjust sample size and effect strength to test how ANOVA and t-tests respond on simulated survey data in real time.
+
+        **Key concepts in plain English:**
+        - **EFA (Exploratory Factor Analysis):** Groups many related survey questions into a few clear themes so HR leaders can act on 5 drivers instead of 22 items.
+        - **One-Way ANOVA (F-value & p-value):** Tests whether average scores differ meaningfully across 3+ groups; higher `F` and `p < 0.05` mean a real group difference.
+        - **Eta-Squared (η²):** Shows what percentage of total employee variation is explained by generation (practical size of the gap).
+        - **Tukey HSD:** Follow-up test comparing every pair of generations while guarding against false positives.
+        """
+    )
 
 st.divider()
 
@@ -702,6 +739,9 @@ tab1, tab2, tab3, tab4 = st.tabs(
 # ===========================================================================
 with tab1:
     st.subheader("Exploratory Factor Analysis & Q1 Generational ANOVA (N = 1,066)")
+    st.caption(
+        "What this view shows: EFA reduces 22 survey questions into 5 clean workplace themes, and One-Way ANOVA tests whether average theme scores actually differ across the 6 generations."
+    )
     st.markdown(
         "Using `psych::fa(questions, nfactors = 5, rotate = \"varimax\")` with a `0.40` loading cutoff, "
         "**22 Likert items** (`q1`–`q22`, 1–7 scale) condensed into **5 orthogonal work-value factors** "
@@ -855,6 +895,9 @@ with tab1:
 # ===========================================================================
 with tab2:
     st.subheader("Q2 — Tukey HSD Post-Hoc Pairwise Contrasts (95% Family-Wise CI)")
+    st.caption(
+        "What this view shows: Tukey HSD pinpoints which specific generation pairs differ (e.g., Gen Y vs. Veterans), and the Boomer test checks if Early, Mid, and Late Boomers can be combined for simpler HR reporting."
+    )
     st.markdown(
         "Only statistically significant pairwise comparisons ($p_{\\text{adj}} < 0.05$) out of 15 cohort pairs "
         "per factor are shown below. For **Growth & Recognition**, no individual pair reached significance after "
@@ -980,6 +1023,9 @@ with tab2:
 # ===========================================================================
 with tab3:
     st.subheader("Q4 — Demographic & Workplace Impact Matrix (21 Hypothesis Tests vs. Generation)")
+    st.caption(
+        "What this view shows: Benchmarks generation directly against 7 job and demographic factors (Education, Pay, Role, Gender, Union, Language, Location) to see what truly drives employee expectations."
+    )
     st.markdown(
         "Comparing all **21 Welch two-sample t-tests & One-Way ANOVAs** across 7 demographic/job controls against "
         "the **Generation** baseline across the 3 core work-value factors."
@@ -1077,6 +1123,9 @@ with tab3:
 # ===========================================================================
 with tab4:
     st.subheader("Interactive Synthetic Survey & ANOVA Lab (100% In-Memory)")
+    st.caption(
+        "What this view shows: A safe sandbox where you can change sample size and generational/demographic signal strength to see how ANOVA F-values and boxplots respond live."
+    )
     st.warning(
         "**Synthetic Simulation Disclaimer:** This tab mirrors `scripts/generate_synthetic_survey.R` in Python "
         "(`numpy` + `scipy.stats`) and runs **100% in memory** without reading `GenDiff.xlsx` or writing any CSV files. "
